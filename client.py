@@ -5,7 +5,7 @@ Example MCP client. Calls Google Search MCP server.
 import asyncio
 from fastmcp import Client
 
-SERVER_URL = 'http://0.0.0.0:8000/sse'
+SERVER_URL = 'http://0.0.0.0:5000/sse'
 
 
 # Run client

@@ -82,7 +82,7 @@ def main():
 
     # Start server
     try:
-        mcp.run(transport='sse', host='0.0.0.0', port=8000)
+        mcp.run(transport='sse', host='0.0.0.0', port=5000)
     except KeyboardInterrupt:
         raise Exception('Server stopped by user')
     except Exception as e:

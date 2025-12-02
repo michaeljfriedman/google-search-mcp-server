@@ -22,12 +22,13 @@ args = "Run Client"
 name = "Run Python"
 author = "agent"
 
+[workflows.workflow.metadata]
+outputType = "webview"
+
 [[workflows.workflow.tasks]]
 task = "shell.exec"
 args = "python main.py"
-
-[workflows.workflow.metadata]
-outputType = "console"
+waitForPort = 5000
 
 [[workflows.workflow]]
 name = "Run Client"
@@ -45,4 +46,8 @@ channel = "stable-25_05"
 
 [[ports]]
 localPort = 8000
+externalPort = 80
+
+[[ports]]
+localPort = 5000
 externalPort = 80
