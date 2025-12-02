@@ -14,6 +14,10 @@ author = "agent"
 task = "workflow.run"
 args = "Run Python"
 
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Run Client"
+
 [[workflows.workflow]]
 name = "Run Python"
 author = "agent"
@@ -25,5 +29,20 @@ args = "python main.py"
 [workflows.workflow.metadata]
 outputType = "console"
 
+[[workflows.workflow]]
+name = "Run Client"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python client.py"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
 [nix]
 channel = "stable-25_05"
+
+[[ports]]
+localPort = 8000
+externalPort = 80

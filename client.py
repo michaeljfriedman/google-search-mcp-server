@@ -5,13 +5,13 @@ Example MCP client. Calls Google Search MCP server.
 import asyncio
 from fastmcp import Client
 
-SERVER_URL = 'http://127.0.0.1:8000/mcp'
+SERVER_URL = 'http://0.0.0.0:8000/sse'
 
 
 # Run client
 async def main():
     try:
-        client = Client(SERVER_URL)
+        client = Client(url=SERVER_URL, transport='sse')
     except Exception as e:
         raise Exception('Could not connect to server:', e)
 

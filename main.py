@@ -81,10 +81,8 @@ def main():
         raise Exception('Google Programmable Search Engine ID not provided. Please set environment variable GOOGLE_PROGRAMMABLE_SEARCH_ENGINE_ID with your Search Engine ID.')
 
     # Start server
-    port = 8000
-    print('Starting MCP server on port {port}'.format(port=port))
     try:
-        mcp.run(transport='http', port=port)
+        mcp.run(transport='sse', host='0.0.0.0', port=8000)
     except KeyboardInterrupt:
         raise Exception('Server stopped by user')
     except Exception as e:
