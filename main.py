@@ -9,10 +9,12 @@ from googleapiclient.discovery import build
 
 # Set API keys
 GOOGLE_CUSTOM_SEARCH_API_KEY = os.environ.get('GOOGLE_CUSTOM_SEARCH_API_KEY')
-GOOGLE_PROGRAMMABLE_SEARCH_ENGINE_ID = os.environ.get('GOOGLE_PROGRAMMABLE_SEARCH_ENGINE_ID')
+GOOGLE_PROGRAMMABLE_SEARCH_ENGINE_ID = os.environ.get(
+    'GOOGLE_PROGRAMMABLE_SEARCH_ENGINE_ID')
 
 # Initialize MCP
 mcp = FastMCP('Example MCP server. Supports calling Google Custom Search API.')
+
 
 @mcp.tool
 async def search(query: str) -> dict[str, list]:
@@ -41,7 +43,9 @@ async def search(query: str) -> dict[str, list]:
 
     # Call API
     try:
-        service = build(api, version, developerKey=GOOGLE_CUSTOM_SEARCH_API_KEY)
+        service = build(api,
+                        version,
+                        developerKey=GOOGLE_CUSTOM_SEARCH_API_KEY)
         google_response = service.cse().list(
             q=query,
             cx=GOOGLE_PROGRAMMABLE_SEARCH_ENGINE_ID,
@@ -52,19 +56,14 @@ async def search(query: str) -> dict[str, list]:
 
     # Extract links & snippets from response
     if google_response and 'items' in google_response and google_response.items:
-        try:
-            response['items'] = [
-                {
-                    'link': item['link'],
-                    'snippet': item['snippet']
-                }
-                for item in google_response['items'] if 'link' in item and 'snippet' in item
-            ]
-        except TypeError as e:
-            print('Google Search API items in response is could not be iterated:', e)
-            return response
+        response['items'] = [{
+            'link': item['link'],
+            'snippet': item['snippet']
+        } for item in google_response['items']
+                             if 'link' in item and 'snippet' in item]
     else:
-        print('Google Search API response has invalid format:', json.dumps(google_response))
+        print('Google Search API response has invalid format:',
+              json.dumps(google_response))
 
     return response
 
@@ -75,10 +74,14 @@ def main():
     '''
     # Check for API key
     if not GOOGLE_CUSTOM_SEARCH_API_KEY:
-        raise Exception('Google Custom Search API key not provided. Please set environment variable GOOGLE_CUSTOM_SEARCH_API_KEY with your API key.')
+        raise Exception(
+            'Google Custom Search API key not provided. Please set environment variable GOOGLE_CUSTOM_SEARCH_API_KEY with your API key.'
+        )
 
     if not GOOGLE_PROGRAMMABLE_SEARCH_ENGINE_ID:
-        raise Exception('Google Programmable Search Engine ID not provided. Please set environment variable GOOGLE_PROGRAMMABLE_SEARCH_ENGINE_ID with your Search Engine ID.')
+        raise Exception(
+            'Google Programmable Search Engine ID not provided. Please set environment variable GOOGLE_PROGRAMMABLE_SEARCH_ENGINE_ID with your Search Engine ID.'
+        )
 
     # Start server
     try:
@@ -87,6 +90,7 @@ def main():
         raise Exception('Server stopped by user')
     except Exception as e:
         raise Exception('Server error:', e)
+
 
 if __name__ == '__main__':
     main()

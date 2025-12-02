@@ -1,7 +1,12 @@
-# Python 3.11 Environment
+# Moonshot AI Coding Test
 
 ## Overview
-A clean Python 3.11 development environment ready for building applications.
+This is a MCP server that implements a `search` tool, which calls the Google Custom Search API for a given query and returns search results.
+
+## Dependencies
+- Python 3.11
+- fastmcp
+- google-api-python-client
 
 ## Project Structure
 - `main.py` - Entry point for the application
@@ -19,4 +24,5 @@ python main.py
 (To be updated based on user feedback)
 
 ## Project Architecture
-Clean slate - ready for any Python project.
+- main.py: MCP server
+- client.py: Sample client that calls the `search` tool locally
