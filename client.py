@@ -11,7 +11,7 @@ SERVER_URL = 'http://0.0.0.0:8000/sse'
 # Run client
 async def main():
     try:
-        client = Client(url=SERVER_URL, transport='sse')
+        client = Client(SERVER_URL)
     except Exception as e:
         raise Exception('Could not connect to server:', e)
 
